@@ -26,6 +26,8 @@ uvx pre-commit install      # optional: run ruff on every commit
 CI (`.github/workflows/ci.yml`) runs ruff, `ruff format --check`, mypy and the
 test suite on Python 3.11–3.14 (and, as an experimental job, the 3.15 pre-release); please make sure these pass locally before
 opening a pull request. Docs are built in CI with `-W` (warnings are errors).
+The docs toolchain (Sphinx and its extensions) installs only on Python 3.13 or
+newer, so build the docs with 3.13+ (the default from `.python-version`).
 
 ## Branches
 

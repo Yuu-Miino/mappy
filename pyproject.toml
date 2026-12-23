@@ -65,11 +65,16 @@ lint = [
   "scipy-stubs>=1.14",
   "matplotlib>=3.8",
 ]
+# The docs toolchain is installed only on Python >= 3.13. docutils < 0.23.1 is
+# vulnerable (CVE-2026-144963, TeX injection in the LaTeX writer), and the only
+# Sphinx release that accepts docutils 0.23.x (9.2) requires Python 3.13; every
+# Sphinx for 3.11/3.12 pins docutils < 0.23. The docs are built on 3.13 in CI.
 docs = [
-  "sphinx>=8",
-  "pydata-sphinx-theme>=0.16",
-  "numpydoc>=1.8",
-  "sphinx-design>=0.6",
+  "sphinx>=8; python_full_version >= '3.13'",
+  "docutils>=0.23.1; python_full_version >= '3.13'",
+  "pydata-sphinx-theme>=0.16; python_full_version >= '3.13'",
+  "numpydoc>=1.8; python_full_version >= '3.13'",
+  "sphinx-design>=0.6; python_full_version >= '3.13'",
   "matplotlib>=3.8",
 ]
 
